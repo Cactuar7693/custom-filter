@@ -1,0 +1,295 @@
+/* ================================================
+   Custom Filter CL — Frontend Filter Styles
+   ================================================ */
+
+/* ── Screen reader utility ─────────────────────── */
+.cf-sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0,0,0,0);
+	white-space: nowrap;
+	border: 0;
+}
+
+/* ── CSS custom properties ─────────────────────── */
+.cf-filter,
+.cf-active-filters {
+	--cf-primary:   #2271b1;
+	--cf-text:      #1d2327;
+	--cf-muted:     #646970;
+	--cf-border:    #c3c4c7;
+	--cf-bg:        #fff;
+	--cf-active-bg: #e8f0fe;
+	--cf-radius:    4px;
+	--cf-gap:       1rem;
+}
+
+/* ── Filter wrapper ────────────────────────────── */
+.cf-filter {
+	display: flex;
+	flex-direction: column;
+	gap: var(--cf-gap);
+}
+
+.cf-filter__form {
+	display: flex;
+	flex-direction: column;
+	gap: var(--cf-gap);
+}
+
+/* ── Filter block (one taxonomy) ──────────────── */
+.cf-filter__block {
+	border: 1px solid var(--cf-border);
+	border-radius: var(--cf-radius);
+	overflow: hidden;
+}
+
+/* ── Selector: native <select> ─────────────────── */
+.cf-filter__selector-wrap {
+	padding: 10px 0;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.cf-filter__selector-label {
+	font-weight: 600;
+	font-size: 13px;
+	color: var(--cf-text);
+}
+
+.cf-filter__select {
+	width: 100%;
+	padding: 8px 10px;
+	border: 1px solid var(--cf-border);
+	border-radius: var(--cf-radius);
+	font-size: 14px;
+	color: var(--cf-text);
+	background: var(--cf-bg);
+	cursor: pointer;
+	appearance: auto;
+}
+
+.cf-filter__select:focus {
+	outline: 2px solid var(--cf-primary);
+	outline-offset: 1px;
+}
+
+/* ── Dropdown label / header ───────────────────── */
+.cf-filter__label {
+	padding: 12px 16px;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	font-weight: 600;
+	color: var(--cf-text);
+}
+
+.cf-filter__label--dropdown {
+	cursor: pointer;
+	user-select: none;
+	background: #f6f7f7;
+	border-bottom: 1px solid var(--cf-border);
+}
+
+.cf-filter__label--dropdown:hover { background: #ebebeb; }
+
+.cf-filter__label-arrow {
+	font-size: 11px;
+	color: var(--cf-muted);
+	transition: transform 0.2s;
+}
+
+.cf-filter__label--dropdown[aria-expanded="true"] .cf-filter__label-arrow {
+	transform: rotate(180deg);
+}
+
+/* ── List ──────────────────────────────────────── */
+.cf-filter__list-wrap { padding: 8px 0; }
+
+.cf-filter__list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.cf-filter__item { padding: 0; }
+
+/* ── Checkbox style ────────────────────────────── */
+.cf-filter__checkbox-label {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 7px 16px;
+	cursor: pointer;
+	transition: background 0.15s;
+}
+
+.cf-filter__checkbox-label:hover { background: #f6f7f7; }
+
+.cf-filter__input[type="checkbox"] {
+	width: 16px;
+	height: 16px;
+	flex-shrink: 0;
+	accent-color: var(--cf-primary);
+}
+
+/* ── Radio visual style ────────────────────────── */
+.cf-filter__radio-label {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 7px 16px;
+	cursor: pointer;
+	transition: background 0.15s;
+}
+
+.cf-filter__radio-label:hover { background: #f6f7f7; }
+
+.cf-filter__radio-dot {
+	width: 16px;
+	height: 16px;
+	border: 2px solid var(--cf-border);
+	border-radius: 50%;
+	flex-shrink: 0;
+	position: relative;
+	transition: border-color 0.15s;
+}
+
+.cf-filter__radio-label.is-checked .cf-filter__radio-dot {
+	border-color: var(--cf-primary);
+}
+
+.cf-filter__radio-label.is-checked .cf-filter__radio-dot::after {
+	content: '';
+	position: absolute;
+	inset: 2px;
+	background: var(--cf-primary);
+	border-radius: 50%;
+}
+
+/* ── Label / tag list style ────────────────────── */
+.cf-filter__list--label {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	padding: 10px 16px;
+}
+
+.cf-filter__label-item {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	padding: 5px 12px;
+	border: 1px solid var(--cf-border);
+	border-radius: 20px;
+	font-size: 13px;
+	cursor: pointer;
+	transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.cf-filter__label-item:hover,
+.cf-filter__label-item.is-active {
+	background: var(--cf-active-bg);
+	border-color: var(--cf-primary);
+	color: var(--cf-primary);
+}
+
+/* ── Counts & names ────────────────────────────── */
+.cf-filter__count    { font-size: 11px; color: var(--cf-muted); }
+.cf-filter__item-name { flex: 1; }
+
+/* ── Manual submit actions ─────────────────────── */
+.cf-filter__actions {
+	display: flex;
+	gap: 10px;
+	align-items: center;
+	margin-top: 6px;
+}
+
+.cf-filter__submit {
+	padding: 9px 20px;
+	background: var(--cf-primary);
+	color: #fff;
+	border: none;
+	border-radius: var(--cf-radius);
+	cursor: pointer;
+	font-size: 14px;
+	transition: background 0.15s;
+}
+
+.cf-filter__submit:hover    { background: #135e96; }
+.cf-filter__submit:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.cf-filter__reset {
+	font-size: 13px;
+	color: var(--cf-muted);
+	text-decoration: underline;
+}
+
+/* ================================================
+   Active Filters Bar — .cf-active-filters
+   ================================================ */
+.cf-active-filters {
+	display: none;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin-bottom: 16px;
+}
+
+.cf-active-filters--visible {
+	display: flex;
+}
+
+.cf-active-filters__chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 5px 10px 5px 12px;
+	background: var(--cf-active-bg);
+	border: 1px solid var(--cf-primary);
+	border-radius: 20px;
+	color: var(--cf-primary);
+	font-size: 13px;
+	text-decoration: none;
+	cursor: pointer;
+	transition: background 0.15s, color 0.15s;
+	line-height: 1.3;
+}
+
+.cf-active-filters__chip:hover {
+	background: var(--cf-primary);
+	color: #fff;
+}
+
+.cf-active-filters__chip-remove {
+	font-size: 11px;
+	opacity: 0.7;
+}
+
+.cf-active-filters__chip:hover .cf-active-filters__chip-remove {
+	opacity: 1;
+}
+
+.cf-active-filters__clear {
+	padding: 5px 12px;
+	background: none;
+	border: 1px solid var(--cf-border);
+	border-radius: 20px;
+	color: var(--cf-muted);
+	font-size: 13px;
+	text-decoration: none;
+	transition: border-color 0.15s, color 0.15s;
+}
+
+.cf-active-filters__clear:hover {
+	border-color: #b32d2e;
+	color: #b32d2e;
+}
+
+/* ================================================
