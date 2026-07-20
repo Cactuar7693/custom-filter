@@ -134,3 +134,46 @@
 #cf-add-filter {
 	margin-bottom: 16px;
 }
+
+/* ── SVG arrow field ──────────────────────────────────────────── */
+.cf-svg-field {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	max-width: 500px;
+}
+
+.cf-svg-preview {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	padding: 10px 14px;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+	background: #f6f7f7;
+	width: fit-content;
+}
+
+.cf-svg-preview__icon {
+	display: flex;
+	align-items: center;
+	color: #1d2327;
+	font-size: 0; /* collapse whitespace */
+}
+
+.cf-svg-preview__icon svg {
+	display: block;
+	width: 18px;
+	height: 18px;
+}
+
+.cf-svg-preview__label {
+	font-size: 12px;
+	color: #646970;
+}
+
+.cf-svg-textarea {
+	font-family: monospace;
+	font-size: 12px;
+	resize: vertical;
+}

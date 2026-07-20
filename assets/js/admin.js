@@ -1,115 +1,70 @@
 /* global CF_Admin, jQuery */
+/**
+ * admin.js — filter row management in the Taxonomies tab
+ *
+ * Field visibility is driven by three CSS classes on .cf-field elements:
+ *   .cf-field--price-only    visible only when taxonomy === '_price'
+ *   .cf-field--taxonomy-only visible only when taxonomy !== '_price'
+ *   .cf-field--dropdown-only visible only when taxonomy-only AND display type === 'dropdown'
+ *
+ * To add fields for a new filter type: add the appropriate modifier class to
+ * the <div class="cf-field"> in tab-taxonomies.php, then extend toggleFields()
+ * with a new condition.
+ */
 (function ($) {
 	'use strict';
 
-	/* =========================================================
-	   Index management
-	   ========================================================= */
+	// After any structural change (add/remove/sort), re-stamp array indexes
+	// on data-index and all [name] attributes so PHP receives a clean 0-based array.
 	function reindexRows() {
 		$('#cf-filters-list .cf-filter-row').each(function (i) {
-			$(this).attr('data-index', i);
-			$(this).find('[name]').each(function () {
-				var name = $(this).attr('name');
-				// Replace index: cf_filters[OLD][key] → cf_filters[NEW][key]
-				$(this).attr('name', name.replace(/cf_filters\[\d+\]/, 'cf_filters[' + i + ']'));
-			});
+			$(this).attr('data-index', i)
+				.find('[name]').each(function () {
+					$(this).attr('name', $(this).attr('name').replace(/cf_filters\[\d+\]/, 'cf_filters[' + i + ']'));
+				});
 		});
 	}
 
-	/* =========================================================
-	   Conditional field visibility
-	   ========================================================= */
-	function toggleConditionalFields($row) {
-		var labelType = $row.find('.cf-label-type-select').val();
-
-		if (labelType === 'dropdown') {
-			$row.find('.cf-field--dropdown-only').show();
-			$row.find('.cf-field--selector-only').hide();
-		} else {
-			$row.find('.cf-field--dropdown-only').hide();
-			$row.find('.cf-field--selector-only').show();
-		}
+	function toggleFields($row) {
+		var isPrice   = $row.find('.cf-taxonomy-select').val() === '_price';
+		var isDropdown = $row.find('.cf-label-type-select').val() === 'dropdown';
+		$row.find('.cf-field--price-only').toggle(isPrice);
+		$row.find('.cf-field--taxonomy-only').toggle(!isPrice);
+		$row.find('.cf-field--dropdown-only').toggle(!isPrice && isDropdown);
 	}
 
-	function bindConditionalFields($row) {
-		$row.find('.cf-label-type-select').on('change', function () {
-			toggleConditionalFields($row);
-		});
-	}
-
-	/* =========================================================
-	   Row title update
-	   ========================================================= */
-	function bindTitleUpdate($row) {
+	function bindRow($row) {
 		$row.find('.cf-taxonomy-select').on('change', function () {
-			var label = $(this).find('option:selected').text().trim();
-			$row.find('.cf-filter-row__title').text(label || 'New Filter');
+			$row.find('.cf-filter-row__title').text($(this).find('option:selected').text().trim() || 'New Filter');
+			toggleFields($row);
 		});
-	}
-
-	/* =========================================================
-	   Toggle body
-	   ========================================================= */
-	function bindToggle($row) {
+		$row.find('.cf-label-type-select').on('change', function () { toggleFields($row); });
 		$row.find('.cf-filter-row__toggle').on('click', function () {
 			var $body = $row.find('.cf-filter-row__body');
 			$body.toggle();
 			$(this).text($body.is(':visible') ? '▲' : '▼');
 		});
-	}
-
-	/* =========================================================
-	   Remove row
-	   ========================================================= */
-	function bindRemove($row) {
 		$row.find('.cf-filter-row__remove').on('click', function () {
-			if (confirm('Remove this filter?')) {
-				$row.remove();
-				reindexRows();
-			}
+			if (confirm('Remove this filter?')) { $row.remove(); reindexRows(); }
 		});
-	}
-
-	/* =========================================================
-	   Add new row
-	   ========================================================= */
-	function bindNewRow($row) {
-		bindConditionalFields($row);
-		bindTitleUpdate($row);
-		bindToggle($row);
-		bindRemove($row);
-		toggleConditionalFields($row);
+		toggleFields($row);
 	}
 
 	$('#cf-add-filter').on('click', function () {
-		var $list     = $('#cf-filters-list');
-		var count     = $list.find('.cf-filter-row').length;
-		var template  = document.getElementById('cf-filter-row-template');
-		var html      = template.innerHTML.replace(/__INDEX__/g, count);
-		var $newRow   = $(html);
-
+		var $list   = $('#cf-filters-list');
+		var $newRow = $( document.getElementById('cf-filter-row-template').innerHTML.replace(/__INDEX__/g, $list.find('.cf-filter-row').length) );
 		$list.append($newRow);
-		bindNewRow($newRow);
+		bindRow($newRow);
 		reindexRows();
 	});
 
-	/* =========================================================
-	   Init existing rows
-	   ========================================================= */
-	$('#cf-filters-list .cf-filter-row').each(function () {
-		bindNewRow($(this));
-	});
+	$('#cf-filters-list .cf-filter-row').each(function () { bindRow($(this)); });
 
-	/* =========================================================
-	   Sortable
-	   ========================================================= */
 	if ($.fn.sortable) {
 		$('#cf-filters-list').sortable({
 			handle: '.cf-filter-row__drag',
 			placeholder: 'cf-filter-row cf-filter-row--placeholder',
-			stop: function () {
-				reindexRows();
-			}
+			stop: reindexRows,
 		});
 	}
 

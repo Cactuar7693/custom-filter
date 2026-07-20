@@ -1,10 +1,9 @@
 <?php
 /**
- * Plugin Name: Custom Filter
+ * Plugin Name: WC Filter
  * Description: Custom filter for WooCommerce
  * Version:     1.0.0
  * Author:      Cactuar7693
- * Author URI:  https://github.com/Cactuar7693
  * Text Domain: cf-plugin
  */
 
@@ -14,11 +13,11 @@ define( 'CF_PATH', plugin_dir_path( __FILE__ ) );
 define( 'CF_URL',  plugin_dir_url( __FILE__ ) );
 define( 'CF_VERSION', '1.0.0' );
 
-// Core includes
+// Core 
 require_once CF_PATH . 'inc/plugin-hooks.php';
 require_once CF_PATH . 'admin/settings.php';
 
-// Admin menu
+// Admin 
 add_action( 'admin_menu', 'cf_settings_page' );
 
 function cf_settings_page() {
